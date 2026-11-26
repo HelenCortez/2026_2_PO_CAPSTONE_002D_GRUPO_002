@@ -1,0 +1,627 @@
+PostgreSQL: PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit
+26-11-2026 12:29
+
+##### CONCURRENCIA (5 repeticiones) 
+$ manage.py test Inventario.tests.ConcurrenciaTests -v 2 --noinput
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: Inventario, admin, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying Inventario.0001_initial... OK
+  Applying Inventario.0002_cotizador_y_disponibilidad... OK
+  Applying Inventario.0003_preparacion_e_historial... OK
+  Applying Inventario.0004_despacho_completo... OK
+  Applying Inventario.0005_devolucion_merma_cierre... OK
+  Applying Inventario.0006_cuenta_cliente... OK
+  Applying Inventario.0007_costo_reposicion... OK
+  Applying Inventario.0008_aceptada_cliente... OK
+  Applying Inventario.0009_gestion_categorias... OK
+  Applying Inventario.0010_normalizar_telefonos... OK
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('test_postgres')...
+
+test_confirmaciones_simultaneas (Inventario.tests.ConcurrenciaTests.test_confirmaciones_simultaneas) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.553s
+
+OK
+Destroying test database for alias 'default' ('test_postgres')...
+
+
+exit 0
+
+##### repetición 2 
+$ manage.py test Inventario.tests.ConcurrenciaTests --noinput
+Found 1 test(s).
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default'...
+
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.624s
+
+OK
+Destroying test database for alias 'default'...
+
+
+exit 0
+
+##### repetición 3 
+$ manage.py test Inventario.tests.ConcurrenciaTests --noinput
+Found 1 test(s).
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default'...
+
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.646s
+
+OK
+Destroying test database for alias 'default'...
+
+
+exit 0
+
+##### repetición 4 
+$ manage.py test Inventario.tests.ConcurrenciaTests --noinput
+Found 1 test(s).
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default'...
+
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.929s
+
+OK
+Destroying test database for alias 'default'...
+
+
+exit 0
+
+##### repetición 5 
+$ manage.py test Inventario.tests.ConcurrenciaTests --noinput
+Found 1 test(s).
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default'...
+
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.564s
+
+OK
+Destroying test database for alias 'default'...
+
+
+exit 0
+
+##### ARCHIVOS ESTATICOS 
+$ manage.py collectstatic --noinput -v 0
+
+
+exit 0
+
+##### SUITE COMPLETA en PostgreSQL 
+$ -m coverage run --source=Inventario,gestion,Epyc manage.py test --noinput
+Found 160 test(s).
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default'...
+
+...........Forbidden (Permission denied): /gestion/cotizaciones/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+....Bad Request: /gestion/despachos/registrar/19/
+.........Bad Request: /cotizador/
+..Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+.....Bad Request: /cotizador/
+..Bad Request: /cuenta/
+.Not Found: /cuenta/reservas/39/
+..Bad Request: /gestion/login/
+..Bad Request: /cuenta/registro/
+Bad Request: /cuenta/registro/
+.Bad Request: /cuenta/registro/
+....Bad Request: /cuenta/registro/
+Bad Request: /cuenta/registro/
+Bad Request: /cuenta/registro/
+Bad Request: /cuenta/registro/
+Bad Request: /cuenta/registro/
+.Forbidden (Permission denied): /gestion/despachos/registrar/44/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/despachos/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+.Bad Request: /gestion/despachos/registrar/45/
+......Bad Request: /gestion/despachos/registrar/52/
+Bad Request: /gestion/despachos/registrar/52/
+Bad Request: /gestion/despachos/registrar/52/
+Bad Request: /gestion/despachos/registrar/52/
+..Bad Request: /gestion/despachos/registrar/54/
+Bad Request: /gestion/despachos/registrar/54/
+..Bad Request: /gestion/despachos/registrar/57/
+Bad Request: /gestion/despachos/registrar/57/
+....Bad Request: /gestion/devoluciones/registrar/61/
+..Bad Request: /gestion/devoluciones/registrar/63/
+..Bad Request: /gestion/devoluciones/registrar/65/
+...Bad Request: /gestion/devoluciones/registrar/68/
+Bad Request: /gestion/devoluciones/registrar/68/
+...Forbidden (Permission denied): /gestion/devoluciones/registrar/71/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/mermas/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+.Bad Request: /gestion/devoluciones/registrar/72/
+Bad Request: /gestion/devoluciones/registrar/72/
+Bad Request: /gestion/devoluciones/registrar/72/
+Bad Request: /gestion/devoluciones/registrar/72/
+Bad Request: /gestion/devoluciones/registrar/72/
+..............Method Not Allowed (GET): /gestion/cotizaciones/93/enviar-correo/
+..No se pudo enviar la cotización COT-20261126-BEE6B6 por correo
+Traceback (most recent call last):
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 4166, in enviar_cotizacion_email
+    _enviar_correo_cotizacion(servicio)
+  File "C:\Users\usuario\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+OSError: smtp caído
+............Not Found: /gestion/inventario/categorias/
+Not Found: /gestion/inventario/categorias/
+Not Found: /gestion/inventario/categorias/
+.......Not Found: /gestion/inventario/
+Not Found: /gestion/inventario/
+......Forbidden (Permission denied): /gestion/inventario/categorias/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+........Bad Request: /gestion/mermas/
+...Bad Request: /gestion/mermas/
+.Bad Request: /gestion/mermas/
+Bad Request: /gestion/mermas/
+Bad Request: /gestion/mermas/
+Bad Request: /gestion/mermas/
+Bad Request: /gestion/mermas/
+Bad Request: /gestion/mermas/
+.Forbidden (Permission denied): /gestion/preparacion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/preparacion/33/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/preparacion/33/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+....Bad Request: /gestion/preparacion/36/
+Bad Request: /gestion/preparacion/36/
+Bad Request: /gestion/preparacion/36/
+Bad Request: /gestion/preparacion/36/
+Bad Request: /gestion/preparacion/36/
+.Bad Request: /gestion/preparacion/37/
+..Bad Request: /gestion/preparacion/39/
+Bad Request: /gestion/preparacion/39/
+......Bad Request: /gestion/preparacion/46/
+..Bad Request: /gestion/preparacion/48/
+.........Forbidden (Permission denied): /gestion/reportes/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Not Found: /gestion/reservas/999999/
+Not Found: /gestion/preparacion/999999/
+Not Found: /gestion/despachos/999999/
+Not Found: /gestion/devoluciones/reserva/999999/
+Not Found: /gestion/devoluciones/registrar/999999/
+Not Found: /gestion/despachos/registrar/999999/
+..Forbidden (Permission denied): /gestion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/clientes/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/clientes/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/cotizaciones/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/cotizaciones/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/reservas/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/reservas/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/preparacion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/preparacion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/despachos/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/despachos/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/devoluciones/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/devoluciones/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/mermas/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/mermas/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/inventario/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/inventario/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/calendario/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/calendario/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/reportes/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/reportes/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/usuarios/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/usuarios/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/configuracion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/configuracion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 879, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+..........
+----------------------------------------------------------------------
+Ran 160 tests in 67.271s
+
+OK
+Destroying test database for alias 'default'...
+
+
+exit 0
+

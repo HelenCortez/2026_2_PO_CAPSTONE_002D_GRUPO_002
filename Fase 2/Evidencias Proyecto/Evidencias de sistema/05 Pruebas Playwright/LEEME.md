@@ -29,3 +29,8 @@ categorías, cotizaciones, usuarios, una merma de 3 unidades). Pueden borrarse o
 ## Observación detectada
 La caja de búsqueda superior del panel está oculta por CSS (`.topbar-search { display: none }`
 en `admin.css`); el servicio `/gestion/buscar/` sí funciona y se prueba directamente (G08).
+
+## Prueba adicional de roles (26-11-2026)
+`tests/test_roles.py` (G35): una cuenta de cliente autenticada intenta las 13 rutas del panel y es enviada al
+inicio de sesión en todas. Aprobada. No forma parte de las 46 de la suite original.
+Video en `videos/15_Roles` e informe en `informe/informe_prueba_roles_G35.html`.

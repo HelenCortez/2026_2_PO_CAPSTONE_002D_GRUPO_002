@@ -1,0 +1,984 @@
+PostgreSQL: PostgreSQL 16.2 on x86_64-pc-mingw64, compiled by gcc.exe (x86_64-posix-seh-rev2, Built by MinGW-W64 project) 12.2.0, 64-bit
+Commit: 29dcfe3 El cliente puede solicitar cambios a una cotización y se actualiza el correo de contacto
+Fecha: 27-11-2026 17:50
+
+##### ARCHIVOS ESTATICOS
+$ python manage.py collectstatic --noinput -v 0
+
+
+exit 0
+
+##### CONCURRENCIA 1 de 5
+$ python manage.py test Inventario.tests.ConcurrenciaTests -v 2 --noinput
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: Inventario, admin, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying Inventario.0001_initial... OK
+  Applying Inventario.0002_cotizador_y_disponibilidad... OK
+  Applying Inventario.0003_preparacion_e_historial... OK
+  Applying Inventario.0004_despacho_completo... OK
+  Applying Inventario.0005_devolucion_merma_cierre... OK
+  Applying Inventario.0006_cuenta_cliente... OK
+  Applying Inventario.0007_costo_reposicion... OK
+  Applying Inventario.0008_aceptada_cliente... OK
+  Applying Inventario.0009_gestion_categorias... OK
+  Applying Inventario.0010_normalizar_telefonos... OK
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('test_postgres')...
+
+test_confirmaciones_simultaneas (Inventario.tests.ConcurrenciaTests.test_confirmaciones_simultaneas) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.375s
+
+OK
+Destroying test database for alias 'default' ('test_postgres')...
+
+
+exit 0
+
+##### CONCURRENCIA 2 de 5
+$ python manage.py test Inventario.tests.ConcurrenciaTests -v 2 --noinput
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: Inventario, admin, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying Inventario.0001_initial... OK
+  Applying Inventario.0002_cotizador_y_disponibilidad... OK
+  Applying Inventario.0003_preparacion_e_historial... OK
+  Applying Inventario.0004_despacho_completo... OK
+  Applying Inventario.0005_devolucion_merma_cierre... OK
+  Applying Inventario.0006_cuenta_cliente... OK
+  Applying Inventario.0007_costo_reposicion... OK
+  Applying Inventario.0008_aceptada_cliente... OK
+  Applying Inventario.0009_gestion_categorias... OK
+  Applying Inventario.0010_normalizar_telefonos... OK
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('test_postgres')...
+
+test_confirmaciones_simultaneas (Inventario.tests.ConcurrenciaTests.test_confirmaciones_simultaneas) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.370s
+
+OK
+Destroying test database for alias 'default' ('test_postgres')...
+
+
+exit 0
+
+##### CONCURRENCIA 3 de 5
+$ python manage.py test Inventario.tests.ConcurrenciaTests -v 2 --noinput
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: Inventario, admin, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying Inventario.0001_initial... OK
+  Applying Inventario.0002_cotizador_y_disponibilidad... OK
+  Applying Inventario.0003_preparacion_e_historial... OK
+  Applying Inventario.0004_despacho_completo... OK
+  Applying Inventario.0005_devolucion_merma_cierre... OK
+  Applying Inventario.0006_cuenta_cliente... OK
+  Applying Inventario.0007_costo_reposicion... OK
+  Applying Inventario.0008_aceptada_cliente... OK
+  Applying Inventario.0009_gestion_categorias... OK
+  Applying Inventario.0010_normalizar_telefonos... OK
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('test_postgres')...
+
+test_confirmaciones_simultaneas (Inventario.tests.ConcurrenciaTests.test_confirmaciones_simultaneas) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.373s
+
+OK
+Destroying test database for alias 'default' ('test_postgres')...
+
+
+exit 0
+
+##### CONCURRENCIA 4 de 5
+$ python manage.py test Inventario.tests.ConcurrenciaTests -v 2 --noinput
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: Inventario, admin, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying Inventario.0001_initial... OK
+  Applying Inventario.0002_cotizador_y_disponibilidad... OK
+  Applying Inventario.0003_preparacion_e_historial... OK
+  Applying Inventario.0004_despacho_completo... OK
+  Applying Inventario.0005_devolucion_merma_cierre... OK
+  Applying Inventario.0006_cuenta_cliente... OK
+  Applying Inventario.0007_costo_reposicion... OK
+  Applying Inventario.0008_aceptada_cliente... OK
+  Applying Inventario.0009_gestion_categorias... OK
+  Applying Inventario.0010_normalizar_telefonos... OK
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('test_postgres')...
+
+test_confirmaciones_simultaneas (Inventario.tests.ConcurrenciaTests.test_confirmaciones_simultaneas) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.352s
+
+OK
+Destroying test database for alias 'default' ('test_postgres')...
+
+
+exit 0
+
+##### CONCURRENCIA 5 de 5
+$ python manage.py test Inventario.tests.ConcurrenciaTests -v 2 --noinput
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: Inventario, admin, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying Inventario.0001_initial... OK
+  Applying Inventario.0002_cotizador_y_disponibilidad... OK
+  Applying Inventario.0003_preparacion_e_historial... OK
+  Applying Inventario.0004_despacho_completo... OK
+  Applying Inventario.0005_devolucion_merma_cierre... OK
+  Applying Inventario.0006_cuenta_cliente... OK
+  Applying Inventario.0007_costo_reposicion... OK
+  Applying Inventario.0008_aceptada_cliente... OK
+  Applying Inventario.0009_gestion_categorias... OK
+  Applying Inventario.0010_normalizar_telefonos... OK
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('test_postgres')...
+
+test_confirmaciones_simultaneas (Inventario.tests.ConcurrenciaTests.test_confirmaciones_simultaneas) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.356s
+
+OK
+Destroying test database for alias 'default' ('test_postgres')...
+
+
+exit 0
+
+##### SUITE COMPLETA
+$ python manage.py test -v 2 --noinput
+Found 175 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: Inventario, admin, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying Inventario.0001_initial... OK
+  Applying Inventario.0002_cotizador_y_disponibilidad... OK
+  Applying Inventario.0003_preparacion_e_historial... OK
+  Applying Inventario.0004_despacho_completo... OK
+  Applying Inventario.0005_devolucion_merma_cierre... OK
+  Applying Inventario.0006_cuenta_cliente... OK
+  Applying Inventario.0007_costo_reposicion... OK
+  Applying Inventario.0008_aceptada_cliente... OK
+  Applying Inventario.0009_gestion_categorias... OK
+  Applying Inventario.0010_normalizar_telefonos... OK
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+
+Creating test database for alias 'default' ('test_postgres')...
+
+test_aceptar_avisa_a_la_empresa_sin_confirmar_la_reserva (Inventario.tests.AceptarCotizacionTests.test_aceptar_avisa_a_la_empresa_sin_confirmar_la_reserva) ... ok
+test_panel_destaca_la_aceptada_y_cambiar_productos_la_anula (Inventario.tests.AceptarCotizacionTests.test_panel_destaca_la_aceptada_y_cambiar_productos_la_anula) ... ok
+test_solo_se_acepta_una_cotizacion_ya_enviada (Inventario.tests.AceptarCotizacionTests.test_solo_se_acepta_una_cotizacion_ya_enviada) ... ok
+test_catalogo_agrega_varios_productos_de_una_vez (Inventario.tests.AdministracionTests.test_catalogo_agrega_varios_productos_de_una_vez) ... ok
+test_catalogo_rechaza_cantidades_invalidas_sin_agregar_nada (Inventario.tests.AdministracionTests.test_catalogo_rechaza_cantidades_invalidas_sin_agregar_nada) ... ok
+test_catalogo_solo_ofrece_productos_con_stock (Inventario.tests.AdministracionTests.test_catalogo_solo_ofrece_productos_con_stock) ... ok
+test_confirmar_desde_el_detalle (Inventario.tests.AdministracionTests.test_confirmar_desde_el_detalle) ... ok
+test_confirmar_sin_stock_no_cambia_el_estado (Inventario.tests.AdministracionTests.test_confirmar_sin_stock_no_cambia_el_estado) ... ok
+test_detalle_muestra_categorias_y_comentarios (Inventario.tests.AdministracionTests.test_detalle_muestra_categorias_y_comentarios) ... ok
+test_lista_muestra_y_filtra_la_solicitud (Inventario.tests.AdministracionTests.test_lista_muestra_y_filtra_la_solicitud) ... ok
+test_no_se_puede_saltar_a_preparacion_con_el_selector (Inventario.tests.AdministracionTests.test_no_se_puede_saltar_a_preparacion_con_el_selector) ... ok
+test_rol_sin_permiso_recibe_403 (Inventario.tests.AdministracionTests.test_rol_sin_permiso_recibe_403) ... Forbidden (Permission denied): /gestion/cotizaciones/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+ok
+test_sin_sesion_redirige_al_login (Inventario.tests.AdministracionTests.test_sin_sesion_redirige_al_login) ... ok
+test_busca_productos_y_reservas_con_enlaces_del_panel (Inventario.tests.BuscadorPanelTests.test_busca_productos_y_reservas_con_enlaces_del_panel) ... ok
+test_solo_administradores (Inventario.tests.BuscadorPanelTests.test_solo_administradores) ... ok
+test_cancelar_antes_del_despacho_libera_stock_y_cancela_preparacion (Inventario.tests.CancelacionTests.test_cancelar_antes_del_despacho_libera_stock_y_cancela_preparacion) ... Bad Request: /gestion/despachos/registrar/19/
+ok
+test_cancelar_reserva_exige_motivo (Inventario.tests.CancelacionTests.test_cancelar_reserva_exige_motivo) ... ok
+test_no_se_cancela_despues_del_despacho (Inventario.tests.CancelacionTests.test_no_se_cancela_despues_del_despacho) ... ok
+test_exito_devolver_todo_y_cerrar (Inventario.tests.CicloCompletoTests.test_exito_devolver_todo_y_cerrar) ... ok
+test_merma_descuenta_y_libera_lo_bueno (Inventario.tests.CicloCompletoTests.test_merma_descuenta_y_libera_lo_bueno) ... ok
+test_parcial_luego_resto_y_cerrar (Inventario.tests.CicloCompletoTests.test_parcial_luego_resto_y_cerrar) ... ok
+test_resumen_inventario_y_reportes_coinciden (Inventario.tests.CifrasUnificadasTests.test_resumen_inventario_y_reportes_coinciden) ... ok
+test_el_aviso_con_smtp_no_hace_esperar_ni_rompe_la_solicitud (Inventario.tests.CorreoSinBloqueoTests.test_el_aviso_con_smtp_no_hace_esperar_ni_rompe_la_solicitud) ... ok
+test_el_correo_tiene_tiempo_maximo (Inventario.tests.CorreoSinBloqueoTests.test_el_correo_tiene_tiempo_maximo) ... ok
+test_aun_no_estoy_seguro_es_excluyente (Inventario.tests.CotizadorPublicoTests.test_aun_no_estoy_seguro_es_excluyente) ... ok
+test_campos_opcionales_vacios (Inventario.tests.CotizadorPublicoTests.test_campos_opcionales_vacios) ... ok
+test_categoria_desconocida (Inventario.tests.CotizadorPublicoTests.test_categoria_desconocida) ... Bad Request: /cotizador/
+ok
+test_envio_sin_javascript_muestra_mensaje (Inventario.tests.CotizadorPublicoTests.test_envio_sin_javascript_muestra_mensaje) ... ok
+test_errores_de_validacion (Inventario.tests.CotizadorPublicoTests.test_errores_de_validacion) ... Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+Bad Request: /cotizador/
+ok
+test_reconoce_cliente_antiguo_con_rut_con_puntos (Inventario.tests.CotizadorPublicoTests.test_reconoce_cliente_antiguo_con_rut_con_puntos) ... ok
+test_respuesta_no_expone_codigo (Inventario.tests.CotizadorPublicoTests.test_respuesta_no_expone_codigo) ... ok
+test_reutiliza_cliente_con_otro_formato_de_rut (Inventario.tests.CotizadorPublicoTests.test_reutiliza_cliente_con_otro_formato_de_rut) ... ok
+test_rut_registrado_acepta_variantes_del_mismo_nombre (Inventario.tests.CotizadorPublicoTests.test_rut_registrado_acepta_variantes_del_mismo_nombre) ... ok
+test_rut_registrado_con_otro_nombre_se_rechaza (Inventario.tests.CotizadorPublicoTests.test_rut_registrado_con_otro_nombre_se_rechaza) ... Bad Request: /cotizador/
+ok
+test_solicitud_valida_crea_cliente_y_servicio (Inventario.tests.CotizadorPublicoTests.test_solicitud_valida_crea_cliente_y_servicio) ... ok
+test_cambiar_contrasena (Inventario.tests.CuentaClienteTests.test_cambiar_contrasena) ... Bad Request: /cuenta/
+ok
+test_cotizar_con_cuenta_usa_sus_datos_y_ve_solo_lo_suyo (Inventario.tests.CuentaClienteTests.test_cotizar_con_cuenta_usa_sus_datos_y_ve_solo_lo_suyo) ... Not Found: /cuenta/reservas/39/
+ok
+test_cuenta_exige_sesion (Inventario.tests.CuentaClienteTests.test_cuenta_exige_sesion) ... ok
+test_login_de_cliente_y_sin_acceso_al_panel (Inventario.tests.CuentaClienteTests.test_login_de_cliente_y_sin_acceso_al_panel) ... Bad Request: /gestion/login/
+ok
+test_login_no_redirige_a_sitios_externos (Inventario.tests.CuentaClienteTests.test_login_no_redirige_a_sitios_externos) ... ok
+test_no_se_duplican_cuentas (Inventario.tests.CuentaClienteTests.test_no_se_duplican_cuentas) ... Bad Request: /cuenta/registro/
+Bad Request: /cuenta/registro/
+ok
+test_quien_ya_cotizo_activa_su_cuenta_solo_con_los_mismos_datos (Inventario.tests.CuentaClienteTests.test_quien_ya_cotizo_activa_su_cuenta_solo_con_los_mismos_datos) ... Bad Request: /cuenta/registro/
+ok
+test_registro_crea_cuenta_cifrada_e_inicia_sesion (Inventario.tests.CuentaClienteTests.test_registro_crea_cuenta_cifrada_e_inicia_sesion) ... ok
+test_reserva_confirmada_no_se_cancela_desde_la_cuenta (Inventario.tests.CuentaClienteTests.test_reserva_confirmada_no_se_cancela_desde_la_cuenta) ... ok
+test_resumen_separa_en_curso_e_historial (Inventario.tests.CuentaClienteTests.test_resumen_separa_en_curso_e_historial) ... ok
+test_validaciones_del_registro (Inventario.tests.CuentaClienteTests.test_validaciones_del_registro) ... Bad Request: /cuenta/registro/
+Bad Request: /cuenta/registro/
+Bad Request: /cuenta/registro/
+Bad Request: /cuenta/registro/
+Bad Request: /cuenta/registro/
+ok
+test_d10_usuario_sin_permisos_no_puede_despachar (Inventario.tests.DespachoTests.test_d10_usuario_sin_permisos_no_puede_despachar) ... Forbidden (Permission denied): /gestion/despachos/registrar/44/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/despachos/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+ok
+test_d1_preparacion_incompleta_no_se_despacha (Inventario.tests.DespachoTests.test_d1_preparacion_incompleta_no_se_despacha) ... Bad Request: /gestion/despachos/registrar/45/
+ok
+test_d2_d4_d5_d6_preparacion_completa_genera_despacho (Inventario.tests.DespachoTests.test_d2_d4_d5_d6_preparacion_completa_genera_despacho) ... ok
+test_d3_no_se_despacha_dos_veces (Inventario.tests.DespachoTests.test_d3_no_se_despacha_dos_veces) ... ok
+test_d7_despacho_no_descuenta_stock_dos_veces (Inventario.tests.DespachoTests.test_d7_despacho_no_descuenta_stock_dos_veces) ... ok
+test_d8_aparece_en_calendario_resumen_y_listado (Inventario.tests.DespachoTests.test_d8_aparece_en_calendario_resumen_y_listado) ... ok
+test_d9_si_algo_falla_no_queda_nada_a_medias (Inventario.tests.DespachoTests.test_d9_si_algo_falla_no_queda_nada_a_medias) ... ok
+test_datos_invalidos_se_rechazan_y_se_conservan (Inventario.tests.DespachoTests.test_datos_invalidos_se_rechazan_y_se_conservan) ... Bad Request: /gestion/despachos/registrar/52/
+Bad Request: /gestion/despachos/registrar/52/
+Bad Request: /gestion/despachos/registrar/52/
+Bad Request: /gestion/despachos/registrar/52/
+ok
+test_fecha_de_devolucion_define_el_termino_de_la_reserva (Inventario.tests.DespachoTests.test_fecha_de_devolucion_define_el_termino_de_la_reserva) ... ok
+test_fecha_de_devolucion_invalida_o_sin_stock (Inventario.tests.DespachoTests.test_fecha_de_devolucion_invalida_o_sin_stock) ... Bad Request: /gestion/despachos/registrar/54/
+Bad Request: /gestion/despachos/registrar/54/
+ok
+test_listado_separa_pendientes_y_filtra (Inventario.tests.DespachoTests.test_listado_separa_pendientes_y_filtra) ... ok
+test_no_se_envia_mas_de_lo_preparado_ni_nada (Inventario.tests.DespachoTests.test_no_se_envia_mas_de_lo_preparado_ni_nada) ... Bad Request: /gestion/despachos/registrar/57/
+Bad Request: /gestion/despachos/registrar/57/
+ok
+test_se_puede_enviar_menos_de_lo_preparado (Inventario.tests.DespachoTests.test_se_puede_enviar_menos_de_lo_preparado) ... ok
+test_calendario_muestra_devolucion_esperada_y_luego_recibida (Inventario.tests.DevolucionTests.test_calendario_muestra_devolucion_esperada_y_luego_recibida) ... ok
+test_detalle_del_cliente_muestra_el_ciclo (Inventario.tests.DevolucionTests.test_detalle_del_cliente_muestra_el_ciclo) ... ok
+test_devolucion_completa_libera_stock_y_permite_cerrar (Inventario.tests.DevolucionTests.test_devolucion_completa_libera_stock_y_permite_cerrar) ... Bad Request: /gestion/devoluciones/registrar/61/
+ok
+test_ejemplo_80_buenas_5_danadas_2_perdidas_13_pendientes (Inventario.tests.DevolucionTests.test_ejemplo_80_buenas_5_danadas_2_perdidas_13_pendientes) ... ok
+test_error_se_muestra_en_la_fila_y_conserva_los_datos (Inventario.tests.DevolucionTests.test_error_se_muestra_en_la_fila_y_conserva_los_datos) ... Bad Request: /gestion/devoluciones/registrar/63/
+ok
+test_formulario_con_columna_unica_de_merma (Inventario.tests.DevolucionTests.test_formulario_con_columna_unica_de_merma) ... ok
+test_formulario_exige_definir_todas_las_unidades (Inventario.tests.DevolucionTests.test_formulario_exige_definir_todas_las_unidades) ... Bad Request: /gestion/devoluciones/registrar/65/
+ok
+test_movimientos_explican_el_ciclo (Inventario.tests.DevolucionTests.test_movimientos_explican_el_ciclo) ... ok
+test_no_se_cierra_con_pendientes (Inventario.tests.DevolucionTests.test_no_se_cierra_con_pendientes) ... ok
+test_no_se_devuelve_dos_veces_la_misma_unidad_ni_articulos_ajenos (Inventario.tests.DevolucionTests.test_no_se_devuelve_dos_veces_la_misma_unidad_ni_articulos_ajenos) ... Bad Request: /gestion/devoluciones/registrar/68/
+Bad Request: /gestion/devoluciones/registrar/68/
+ok
+test_no_se_devuelve_sin_despacho (Inventario.tests.DevolucionTests.test_no_se_devuelve_sin_despacho) ... ok
+test_pendientes_siguen_bloqueando_aunque_el_evento_haya_pasado (Inventario.tests.DevolucionTests.test_pendientes_siguen_bloqueando_aunque_el_evento_haya_pasado) ... ok
+test_usuario_sin_permisos_no_registra_devoluciones_ni_mermas (Inventario.tests.DevolucionTests.test_usuario_sin_permisos_no_registra_devoluciones_ni_mermas) ... Forbidden (Permission denied): /gestion/devoluciones/registrar/71/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/mermas/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+ok
+test_validaciones_de_cantidades (Inventario.tests.DevolucionTests.test_validaciones_de_cantidades) ... Bad Request: /gestion/devoluciones/registrar/72/
+Bad Request: /gestion/devoluciones/registrar/72/
+Bad Request: /gestion/devoluciones/registrar/72/
+Bad Request: /gestion/devoluciones/registrar/72/
+Bad Request: /gestion/devoluciones/registrar/72/
+ok
+test_1_sin_reservas_superpuestas (Inventario.tests.DisponibilidadTests.test_1_sin_reservas_superpuestas) ... ok
+test_2_reserva_existente_con_stock_suficiente (Inventario.tests.DisponibilidadTests.test_2_reserva_existente_con_stock_suficiente) ... ok
+test_3_la_suma_supera_el_stock (Inventario.tests.DisponibilidadTests.test_3_la_suma_supera_el_stock) ... ok
+test_4_reserva_en_otras_fechas_no_afecta (Inventario.tests.DisponibilidadTests.test_4_reserva_en_otras_fechas_no_afecta) ... ok
+test_5_cotizacion_no_confirmada_no_bloquea (Inventario.tests.DisponibilidadTests.test_5_cotizacion_no_confirmada_no_bloquea) ... ok
+test_6_el_mismo_servicio_no_se_cuenta_dos_veces (Inventario.tests.DisponibilidadTests.test_6_el_mismo_servicio_no_se_cuenta_dos_veces) ... ok
+test_7_dos_confirmaciones_seguidas_no_sobrevenden (Inventario.tests.DisponibilidadTests.test_7_dos_confirmaciones_seguidas_no_sobrevenden) ... ok
+test_rangos_que_se_tocan_si_se_superponen (Inventario.tests.DisponibilidadTests.test_rangos_que_se_tocan_si_se_superponen) ... ok
+test_boton_principal_segun_preferencia (Inventario.tests.EnvioSegunPreferenciaTests.test_boton_principal_segun_preferencia) ... ok
+test_si_falta_el_dato_usa_el_medio_disponible (Inventario.tests.EnvioSegunPreferenciaTests.test_si_falta_el_dato_usa_el_medio_disponible) ... ok
+test_caso_integral (Inventario.tests.FlujoCompletoTests.test_caso_integral) ... ok
+test_enviar_por_correo_avisa_y_pasa_a_contactado (Inventario.tests.FlujoCotizacionTests.test_enviar_por_correo_avisa_y_pasa_a_contactado) ... ok
+test_marcar_enviada_por_whatsapp_y_luego_confirmar (Inventario.tests.FlujoCotizacionTests.test_marcar_enviada_por_whatsapp_y_luego_confirmar) ... ok
+test_no_se_envia_sin_productos_ni_por_get (Inventario.tests.FlujoCotizacionTests.test_no_se_envia_sin_productos_ni_por_get) ... Method Not Allowed (GET): /gestion/cotizaciones/93/enviar-correo/
+ok
+test_pantalla_muestra_solo_el_siguiente_paso (Inventario.tests.FlujoCotizacionTests.test_pantalla_muestra_solo_el_siguiente_paso) ... ok
+test_si_falla_el_correo_avisa_y_no_cambia_el_estado (Inventario.tests.FlujoCotizacionTests.test_si_falla_el_correo_avisa_y_no_cambia_el_estado) ... No se pudo enviar la cotización COT-20261127-A3CD0B por correo
+Traceback (most recent call last):
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 4333, in enviar_cotizacion_email
+    _enviar_correo_cotizacion(servicio)
+  File "C:\Users\usuario\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\usuario\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+OSError: smtp caído
+ok
+test_admin_crea_categoria_y_aparece_en_formulario_de_producto (Inventario.tests.GestionCategoriasTests.test_admin_crea_categoria_y_aparece_en_formulario_de_producto) ... ok
+test_botones_de_categorias_estan_conectados_a_sus_modales (Inventario.tests.GestionCategoriasTests.test_botones_de_categorias_estan_conectados_a_sus_modales)
+Cada botón del panel debe existir en la página y estar registrado en el JS que abre los modales. ... ok
+test_cambiar_categoria_del_producto_no_altera_stock_ni_precio (Inventario.tests.GestionCategoriasTests.test_cambiar_categoria_del_producto_no_altera_stock_ni_precio) ... ok
+test_catalogo_oculta_categoria_activa_sin_productos_activos (Inventario.tests.GestionCategoriasTests.test_catalogo_oculta_categoria_activa_sin_productos_activos) ... ok
+test_categoria_nueva_con_producto_aparece_en_catalogo (Inventario.tests.GestionCategoriasTests.test_categoria_nueva_con_producto_aparece_en_catalogo) ... ok
+test_cotizador_publico_solo_ofrece_categorias_activas (Inventario.tests.GestionCategoriasTests.test_cotizador_publico_solo_ofrece_categorias_activas) ... ok
+test_desactivar_no_altera_reservas_ni_detalles_historicos (Inventario.tests.GestionCategoriasTests.test_desactivar_no_altera_reservas_ni_detalles_historicos) ... ok
+test_desactivar_oculta_categoria_del_catalogo_y_conserva_productos (Inventario.tests.GestionCategoriasTests.test_desactivar_oculta_categoria_del_catalogo_y_conserva_productos) ... ok
+test_editar_nombre_y_rechazar_duplicado (Inventario.tests.GestionCategoriasTests.test_editar_nombre_y_rechazar_duplicado) ... ok
+test_editar_sin_cambiar_el_nombre_mostrado_conserva_el_codigo_interno (Inventario.tests.GestionCategoriasTests.test_editar_sin_cambiar_el_nombre_mostrado_conserva_el_codigo_interno) ... ok
+test_no_se_elimina_categoria_con_productos (Inventario.tests.GestionCategoriasTests.test_no_se_elimina_categoria_con_productos) ... ok
+test_no_se_puede_modificar_categoria_de_otro_negocio (Inventario.tests.GestionCategoriasTests.test_no_se_puede_modificar_categoria_de_otro_negocio) ... Not Found: /gestion/inventario/categorias/
+Not Found: /gestion/inventario/categorias/
+Not Found: /gestion/inventario/categorias/
+ok
+test_nombre_duplicado_ignora_mayusculas_y_espacios (Inventario.tests.GestionCategoriasTests.test_nombre_duplicado_ignora_mayusculas_y_espacios) ... ok
+test_nombre_vacio_se_rechaza (Inventario.tests.GestionCategoriasTests.test_nombre_vacio_se_rechaza) ... ok
+test_otro_negocio_puede_repetir_el_nombre (Inventario.tests.GestionCategoriasTests.test_otro_negocio_puede_repetir_el_nombre) ... ok
+test_panel_muestra_cantidad_de_productos_por_categoria (Inventario.tests.GestionCategoriasTests.test_panel_muestra_cantidad_de_productos_por_categoria) ... ok
+test_producto_existente_conserva_categoria_desactivada_en_su_formulario (Inventario.tests.GestionCategoriasTests.test_producto_existente_conserva_categoria_desactivada_en_su_formulario) ... ok
+test_producto_nuevo_en_categoria_nueva_conserva_stock_inicial (Inventario.tests.GestionCategoriasTests.test_producto_nuevo_en_categoria_nueva_conserva_stock_inicial) ... ok
+test_producto_nuevo_no_acepta_categoria_inactiva_ni_ajena (Inventario.tests.GestionCategoriasTests.test_producto_nuevo_no_acepta_categoria_inactiva_ni_ajena) ... Not Found: /gestion/inventario/
+Not Found: /gestion/inventario/
+ok
+test_producto_sin_foto_usa_imagen_predeterminada (Inventario.tests.GestionCategoriasTests.test_producto_sin_foto_usa_imagen_predeterminada)
+Un producto sin fotografía no debe mostrar una imagen rota en el catálogo ni en su ficha. ... ok
+test_restriccion_de_base_impide_duplicado_por_mayusculas (Inventario.tests.GestionCategoriasTests.test_restriccion_de_base_impide_duplicado_por_mayusculas) ... ok
+test_se_elimina_categoria_vacia (Inventario.tests.GestionCategoriasTests.test_se_elimina_categoria_vacia) ... ok
+test_selector_de_producto_nuevo_solo_muestra_categorias_activas (Inventario.tests.GestionCategoriasTests.test_selector_de_producto_nuevo_solo_muestra_categorias_activas) ... ok
+test_sin_sesion_no_crea_categorias (Inventario.tests.GestionCategoriasTests.test_sin_sesion_no_crea_categorias) ... ok
+test_usuario_que_no_es_administrador_recibe_403 (Inventario.tests.GestionCategoriasTests.test_usuario_que_no_es_administrador_recibe_403) ... Forbidden (Permission denied): /gestion/inventario/categorias/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+ok
+test_crear_producto_con_codigo_automatico (Inventario.tests.InventarioPanelTests.test_crear_producto_con_codigo_automatico) ... ok
+test_editar_stock_vuelve_al_listado_y_registra_movimiento (Inventario.tests.InventarioPanelTests.test_editar_stock_vuelve_al_listado_y_registra_movimiento) ... ok
+test_ficha_es_la_del_panel (Inventario.tests.InventarioPanelTests.test_ficha_es_la_del_panel) ... ok
+test_inventario_agrupado_por_categoria_con_totales (Inventario.tests.InventarioPanelTests.test_inventario_agrupado_por_categoria_con_totales) ... ok
+test_listado_muestra_comprometido_y_disponible (Inventario.tests.InventarioPanelTests.test_listado_muestra_comprometido_y_disponible) ... ok
+test_resumen_y_reportes_cuentan_solo_reservas (Inventario.tests.InventarioPanelTests.test_resumen_y_reportes_cuentan_solo_reservas) ... ok
+test_stock_invalido_no_se_guarda (Inventario.tests.InventarioPanelTests.test_stock_invalido_no_se_guarda) ... ok
+test_dano_recuperable_baja_solo_trabajable_y_se_puede_reparar (Inventario.tests.MermaTests.test_dano_recuperable_baja_solo_trabajable_y_se_puede_reparar) ... Bad Request: /gestion/mermas/
+ok
+test_filtros (Inventario.tests.MermaTests.test_filtros) ... ok
+test_merma_definitiva_baja_total_y_trabajable_una_sola_vez (Inventario.tests.MermaTests.test_merma_definitiva_baja_total_y_trabajable_una_sola_vez) ... ok
+test_merma_no_se_borra_se_anula_y_restituye (Inventario.tests.MermaTests.test_merma_no_se_borra_se_anula_y_restituye) ... Bad Request: /gestion/mermas/
+ok
+test_validaciones (Inventario.tests.MermaTests.test_validaciones) ... Bad Request: /gestion/mermas/
+Bad Request: /gestion/mermas/
+Bad Request: /gestion/mermas/
+Bad Request: /gestion/mermas/
+Bad Request: /gestion/mermas/
+Bad Request: /gestion/mermas/
+ok
+test_10_usuario_sin_permisos_recibe_rechazo (Inventario.tests.PreparacionTests.test_10_usuario_sin_permisos_recibe_rechazo) ... Forbidden (Permission denied): /gestion/preparacion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/preparacion/33/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/preparacion/33/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+ok
+test_1_reserva_confirmada_genera_preparacion_con_sus_articulos (Inventario.tests.PreparacionTests.test_1_reserva_confirmada_genera_preparacion_con_sus_articulos) ... ok
+test_2_cotizacion_sin_confirmar_no_genera_preparacion (Inventario.tests.PreparacionTests.test_2_cotizacion_sin_confirmar_no_genera_preparacion) ... ok
+test_3_no_se_crean_dos_preparaciones (Inventario.tests.PreparacionTests.test_3_no_se_crean_dos_preparaciones) ... ok
+test_5_y_6_cantidades_invalidas_se_rechazan_sin_guardar_nada (Inventario.tests.PreparacionTests.test_5_y_6_cantidades_invalidas_se_rechazan_sin_guardar_nada) ... Bad Request: /gestion/preparacion/36/
+Bad Request: /gestion/preparacion/36/
+Bad Request: /gestion/preparacion/36/
+Bad Request: /gestion/preparacion/36/
+Bad Request: /gestion/preparacion/36/
+ok
+test_7_no_se_puede_finalizar_con_faltantes (Inventario.tests.PreparacionTests.test_7_no_se_puede_finalizar_con_faltantes) ... Bad Request: /gestion/preparacion/37/
+ok
+test_8_y_9_flujo_completo_cambia_estados_y_deja_historial (Inventario.tests.PreparacionTests.test_8_y_9_flujo_completo_cambia_estados_y_deja_historial) ... ok
+test_articulo_ajeno_o_repetido_se_rechaza (Inventario.tests.PreparacionTests.test_articulo_ajeno_o_repetido_se_rechaza) ... Bad Request: /gestion/preparacion/39/
+Bad Request: /gestion/preparacion/39/
+ok
+test_avance_sin_observacion_por_articulo_conserva_la_existente (Inventario.tests.PreparacionTests.test_avance_sin_observacion_por_articulo_conserva_la_existente) ... ok
+test_guardar_avance_registra_cantidades_y_observacion (Inventario.tests.PreparacionTests.test_guardar_avance_registra_cantidades_y_observacion) ... ok
+test_hoja_lista_por_categoria_y_una_hoja_impresa_por_categoria (Inventario.tests.PreparacionTests.test_hoja_lista_por_categoria_y_una_hoja_impresa_por_categoria) ... ok
+test_listado_muestra_pendientes_progreso_y_filtros (Inventario.tests.PreparacionTests.test_listado_muestra_pendientes_progreso_y_filtros) ... ok
+test_marcar_pedido_como_preparado_habilita_el_despacho (Inventario.tests.PreparacionTests.test_marcar_pedido_como_preparado_habilita_el_despacho) ... ok
+test_preparacion_completa_no_se_puede_editar (Inventario.tests.PreparacionTests.test_preparacion_completa_no_se_puede_editar) ... Bad Request: /gestion/preparacion/46/
+ok
+test_preparado_sigue_reteniendo_stock_y_no_permite_editar_articulos (Inventario.tests.PreparacionTests.test_preparado_sigue_reteniendo_stock_y_no_permite_editar_articulos) ... ok
+test_reserva_cancelada_no_admite_avance (Inventario.tests.PreparacionTests.test_reserva_cancelada_no_admite_avance) ... Bad Request: /gestion/preparacion/48/
+ok
+test_reserva_sin_articulos_o_con_evento_pasado_no_genera (Inventario.tests.PreparacionTests.test_reserva_sin_articulos_o_con_evento_pasado_no_genera) ... ok
+test_selector_de_estado_solo_ofrece_transiciones_permitidas (Inventario.tests.PreparacionTests.test_selector_de_estado_solo_ofrece_transiciones_permitidas) ... ok
+test_cliente_rechaza_y_queda_cancelada_con_motivo (Inventario.tests.RechazoCotizacionTests.test_cliente_rechaza_y_queda_cancelada_con_motivo) ... ok
+test_historial_en_el_detalle_de_la_cotizacion (Inventario.tests.RechazoCotizacionTests.test_historial_en_el_detalle_de_la_cotizacion) ... ok
+test_rechazo_exige_motivo_valido_y_no_aplica_a_reservas (Inventario.tests.RechazoCotizacionTests.test_rechazo_exige_motivo_valido_y_no_aplica_a_reservas) ... ok
+test_metricas_comerciales_con_estados_definidos (Inventario.tests.ReportesTests.test_metricas_comerciales_con_estados_definidos) ... ok
+test_periodo_filtra_por_fecha_del_evento (Inventario.tests.ReportesTests.test_periodo_filtra_por_fecha_del_evento) ... ok
+test_resumen_tiene_indicadores_del_ciclo_con_enlaces (Inventario.tests.ReportesTests.test_resumen_tiene_indicadores_del_ciclo_con_enlaces) ... ok
+test_403_controlado_y_404_para_ids_inexistentes (Inventario.tests.SeguridadTests.test_403_controlado_y_404_para_ids_inexistentes) ... Forbidden (Permission denied): /gestion/reportes/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Not Found: /gestion/reservas/999999/
+Not Found: /gestion/preparacion/999999/
+Not Found: /gestion/despachos/999999/
+Not Found: /gestion/devoluciones/reserva/999999/
+Not Found: /gestion/devoluciones/registrar/999999/
+Not Found: /gestion/despachos/registrar/999999/
+ok
+test_contrasena_antigua_en_texto_plano_se_cifra_al_entrar (Inventario.tests.SeguridadTests.test_contrasena_antigua_en_texto_plano_se_cifra_al_entrar) ... ok
+test_todas_las_secciones_del_panel_exigen_sesion_y_rol (Inventario.tests.SeguridadTests.test_todas_las_secciones_del_panel_exigen_sesion_y_rol) ... Forbidden (Permission denied): /gestion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/clientes/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/clientes/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/cotizaciones/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/cotizaciones/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/reservas/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/reservas/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/preparacion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/preparacion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/despachos/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/despachos/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/devoluciones/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/devoluciones/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/mermas/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/mermas/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/inventario/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/inventario/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/calendario/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/calendario/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/reportes/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/reportes/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/usuarios/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/usuarios/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/configuracion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+Forbidden (Permission denied): /gestion/configuracion/
+Traceback (most recent call last):
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/pgvenv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<carpeta_temporal>/epyc_repo\Inventario\views.py", line 1005, in wrapper
+    raise PermissionDenied("No tienes permisos para acceder a esta sección.")
+django.core.exceptions.PermissionDenied: No tienes permisos para acceder a esta sección.
+ok
+test_el_panel_lo_destaca_y_se_cierra_al_reenviar (Inventario.tests.SolicitudDeCambiosTests.test_el_panel_lo_destaca_y_se_cierra_al_reenviar) ... ok
+test_la_pagina_ofrece_aceptar_o_pedir_cambios (Inventario.tests.SolicitudDeCambiosTests.test_la_pagina_ofrece_aceptar_o_pedir_cambios) ... ok
+test_otro_cliente_no_puede_pedir_cambios (Inventario.tests.SolicitudDeCambiosTests.test_otro_cliente_no_puede_pedir_cambios) ... Not Found: /cuenta/reservas/144/
+ok
+test_pedir_cambios_vuelve_a_revision_y_avisa_a_la_empresa (Inventario.tests.SolicitudDeCambiosTests.test_pedir_cambios_vuelve_a_revision_y_avisa_a_la_empresa) ... ok
+test_si_ya_habia_aceptado_la_aceptacion_se_anula (Inventario.tests.SolicitudDeCambiosTests.test_si_ya_habia_aceptado_la_aceptacion_se_anula) ... ok
+test_sin_detalle_no_cambia_nada (Inventario.tests.SolicitudDeCambiosTests.test_sin_detalle_no_cambia_nada) ... ok
+test_una_reserva_confirmada_no_admite_cambios (Inventario.tests.SolicitudDeCambiosTests.test_una_reserva_confirmada_no_admite_cambios) ... ok
+test_agrega_aunque_falte_stock_y_lo_avisa (Inventario.tests.SugerenciasPorEventoTests.test_agrega_aunque_falte_stock_y_lo_avisa) ... ok
+test_cambiar_producto_conserva_la_cantidad (Inventario.tests.SugerenciasPorEventoTests.test_cambiar_producto_conserva_la_cantidad) ... ok
+test_cotizacion_creada_en_el_panel_tambien_sugiere (Inventario.tests.SugerenciasPorEventoTests.test_cotizacion_creada_en_el_panel_tambien_sugiere) ... ok
+test_desayuno_para_20_agrega_20_tazas_20_platos_y_4_mesas (Inventario.tests.SugerenciasPorEventoTests.test_desayuno_para_20_agrega_20_tazas_20_platos_y_4_mesas) ... ok
+test_no_permite_reemplazo_de_otra_categoria (Inventario.tests.SugerenciasPorEventoTests.test_no_permite_reemplazo_de_otra_categoria) ... ok
+test_respeta_las_categorias_elegidas (Inventario.tests.SugerenciasPorEventoTests.test_respeta_las_categorias_elegidas) ... ok
+test_migracion_ordena_los_telefonos_ya_guardados (Inventario.tests.TelefonosGuardadosTests.test_migracion_ordena_los_telefonos_ya_guardados) ... ok
+test_digito_verificador (Inventario.tests.ValidacionesTests.test_digito_verificador) ... ok
+test_normaliza_celular_chileno (Inventario.tests.ValidacionesTests.test_normaliza_celular_chileno) ... ok
+test_normaliza_rut (Inventario.tests.ValidacionesTests.test_normaliza_rut) ... ok
+test_telefono (Inventario.tests.ValidacionesTests.test_telefono) ... ok
+test_costo_cargado_despues_valoriza_mermas_antiguas (Inventario.tests.ValorMermaTests.test_costo_cargado_despues_valoriza_mermas_antiguas) ... ok
+test_merma_sin_valor_se_valoriza_con_el_costo_de_reposicion (Inventario.tests.ValorMermaTests.test_merma_sin_valor_se_valoriza_con_el_costo_de_reposicion) ... ok
+test_sin_costo_usa_el_precio_del_producto (Inventario.tests.ValorMermaTests.test_sin_costo_usa_el_precio_del_producto) ... ok
+test_confirmaciones_simultaneas (Inventario.tests.ConcurrenciaTests.test_confirmaciones_simultaneas) ... ok
+
+----------------------------------------------------------------------
+Ran 175 tests in 47.910s
+
+OK
+Destroying test database for alias 'default' ('test_postgres')...
+
+
+exit 0
